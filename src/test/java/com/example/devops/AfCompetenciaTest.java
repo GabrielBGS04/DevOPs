@@ -212,11 +212,11 @@ class AfCompetenciaTest {
         String expirado = authService.emitirToken("u1", 10L, List.of(), -10);
         assertThrows(AfApiException.class, () -> authService.autenticar("Bearer " + expirado));
 
-        AfAuthService outroEmissor = new AfAuthService("skillpath-af-jwt-dev-secret-2026", "outro-iss", "skillpath-api", mapper);
+        AfAuthService outroEmissor = new AfAuthService("credencial-jwt-exclusiva-aos-testes-do-core", "outro-iss", "skillpath-api", mapper);
         String tokenOutroIss = outroEmissor.emitirToken("u1", 10L, List.of(), 300);
         assertThrows(AfApiException.class, () -> authService.autenticar("Bearer " + tokenOutroIss));
 
-        AfAuthService outraAud = new AfAuthService("skillpath-af-jwt-dev-secret-2026", "skillpath-af", "outra-aud", mapper);
+        AfAuthService outraAud = new AfAuthService("credencial-jwt-exclusiva-aos-testes-do-core", "skillpath-af", "outra-aud", mapper);
         String tokenOutraAud = outraAud.emitirToken("u1", 10L, List.of(), 300);
         assertThrows(AfApiException.class, () -> authService.autenticar("Bearer " + tokenOutraAud));
 

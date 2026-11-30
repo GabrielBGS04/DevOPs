@@ -1,0 +1,13 @@
+**
+!services/
+!services/spring-ai/
+!services/spring-ai/pom.xml
+!services/spring-ai/src/
+!services/spring-ai/src/**
+!src/
+!src/main/
+!src/main/resources/
+!src/main/resources/static/
+!src/main/resources/static/af/
+!src/main/resources/static/af/ia/
+!src/main/resources/static/af/ia/**

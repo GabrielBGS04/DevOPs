@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Orientação de estudos | SkillPath AI</title>
+    <link rel="stylesheet" href="./orientacao.css">
+    <script src="./orientacao.js" defer></script>
+  </head>
+  <body>
+    <a class="atalho" href="#conteudo">Ir para o conteúdo</a>
+    <header class="cabecalho">
+      <div class="limite cabecalho-conteudo">
+        <span class="marca"><span class="simbolo" aria-hidden="true"></span>SkillPath AI</span>
+        <nav aria-label="Orientação de estudos">
+          <a href="#recomendacoes">Recomendações</a>
+          <a href="#plano">Plano de estudo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="limite">
+      <header class="introducao">
+        <h1>Orientação de estudos</h1>
+        <p>Encontre cursos com base nas fontes do catálogo e avalie as ações propostas para o seu objetivo.</p>
+      </header>
+
+      <noscript><p class="mensagem erro">Ative o JavaScript para consultar a orientação de estudos.</p></noscript>
+
+      <div class="espaco-de-trabalho">
+        <section class="painel painel-contexto" aria-labelledby="contexto-titulo">
+          <h2 id="contexto-titulo">Objetivo de estudo</h2>
+          <form id="orientacao" novalidate>
+            <div class="campo">
+              <label for="objetivo">O que você quer aprender?</label>
+              <textarea id="objetivo" rows="4" maxlength="1000" required
+                aria-describedby="objetivo-ajuda objetivo-erro" placeholder="Ex.: Melhorar práticas de testes automatizados"></textarea>
+              <small id="objetivo-ajuda">Até 1.000 caracteres.</small>
+              <small class="campo-erro" id="objetivo-erro" hidden></small>
+            </div>
+            <div class="campos-lado-a-lado">
+              <div class="campo">
+                <label for="aluno">ID do aluno</label>
+                <input id="aluno" type="text" inputmode="numeric" required aria-describedby="aluno-erro">
+                <small class="campo-erro" id="aluno-erro" hidden></small>
+              </div>
+              <div class="campo">
+                <label for="limite-cursos">Limite de cursos</label>
+                <input id="limite-cursos" type="number" min="1" max="10" step="1" value="3"
+                  aria-describedby="limite-cursos-erro">
+                <small class="campo-erro" id="limite-cursos-erro" hidden></small>
+              </div>
+            </div>
+            <div class="campo credencial">
+              <label for="token">Token de acesso (JWT)</label>
+              <div class="token-controle">
+                <input id="token" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"
+                  required aria-describedby="token-ajuda token-erro">
+                <button id="ver-token" class="botao neutro" type="button" aria-controls="token" aria-pressed="false"
+                  aria-label="Mostrar token de acesso">Mostrar</button>
+              </div>
+              <small id="token-ajuda">Cole o token vinculado ao aluno. Ele fica apenas nesta página.</small>
+              <small class="campo-erro" id="token-erro" hidden></small>
+            </div>
+            <div class="botoes-formulario">
+              <button class="botao principal" id="recomendar" type="submit" value="recomendar">Buscar recomendações</button>
+              <button class="botao neutro" id="planejar" type="submit" value="planejar">Propor plano de estudo</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="resultados">
+          <section class="painel painel-resultado" id="recomendacoes" aria-labelledby="recomendacoes-titulo">
+            <header class="painel-cabecalho">
+              <span class="ramo fontes" aria-hidden="true"></span>
+              <div>
+                <h2 id="recomendacoes-titulo">Recomendações</h2>
+                <p>Veja a justificativa e as referências de cada curso.</p>
+              </div>
+            </header>
+            <p class="mensagem vazia" id="recomendacoes-estado" role="status" aria-atomic="true">
+              As recomendações aparecem aqui depois da busca.
+            </p>
+            <div id="recomendacoes-conteudo" aria-busy="false"></div>
+          </section>
+
+          <section class="painel painel-resultado" id="plano" aria-labelledby="plano-titulo">
+            <header class="painel-cabecalho">
+              <span class="ramo plano" aria-hidden="true"></span>
+              <div>
+                <h2 id="plano-titulo">Plano de estudo</h2>
+                <p>Confira o efeito de cada ação antes de autorizar ou recusar.</p>
+              </div>
+            </header>
+            <p class="mensagem vazia" id="plano-estado" role="status" aria-atomic="true">
+              Proponha um plano para consultar as ações disponíveis.
+            </p>
+            <div id="plano-conteudo" aria-busy="false"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
