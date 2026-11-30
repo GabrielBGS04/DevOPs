@@ -43,6 +43,12 @@ public class Aluno {
     @Column(name = "nota", nullable = false)
     private Map<String, Double> historico = new HashMap<>();
 
+    @ElementCollection
+    @CollectionTable(name = "historico_cursos_identificados", joinColumns = @JoinColumn(name = "aluno_id"))
+    @MapKeyColumn(name = "curso_id")
+    @Column(name = "curso_nome", nullable = false)
+    private Map<Long, String> cursosConcluidos = new HashMap<>();
+
     protected Aluno() {
     }
 
@@ -63,6 +69,9 @@ public class Aluno {
         }
         int bonus = POLITICA_BONUS.calcularBonus(plano, nota);
         historico.put(curso.getNome(), nota);
+        if (curso.getId() != null) {
+            cursosConcluidos.put(curso.getId(), curso.getNome());
+        }
         cursosDisponiveis += bonus;
     }
 
@@ -102,5 +111,9 @@ public class Aluno {
 
     public Map<String, Double> getHistorico() {
         return Collections.unmodifiableMap(historico);
+    }
+
+    public Map<Long, String> getCursosConcluidos() {
+        return Collections.unmodifiableMap(cursosConcluidos);
     }
 }

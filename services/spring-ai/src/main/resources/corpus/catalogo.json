@@ -1,0 +1,20 @@
+[
+  {
+    "id": "guia-qa",
+    "versao": "1",
+    "curso": "Testes Automatizados",
+    "texto": "O guia de qualidade orienta a criação de testes automatizados para evitar regressões após uma mudança. O curso Testes Automatizados aborda testes unitários com JUnit, cenários de regressão, isolamento de dependências e execução na integração contínua.\n\nPara desenvolver confiança nas entregas, organize casos de teste por risco. Use dublês para dependências externas, preserve testes de integração para contratos entre módulos e automatize a repetição da suíte no pipeline."
+  },
+  {
+    "id": "trilha-java",
+    "versao": "1",
+    "curso": "Fundamentos de Java",
+    "texto": "A trilha de programação apresenta orientação a objetos, coleções, tratamento de exceções e tipos em Java. O curso Fundamentos de Java se destina a colaboradores que desejam construir código Java legível antes de avançar para desenvolvimento de aplicações com Spring.\n\nA prática recomendada é implementar pequenos exercícios com classes e interfaces, ler mensagens de erro e revisar o uso de estruturas como listas e mapas. A trilha incentiva validação de entrada e tratamento de falhas."
+  },
+  {
+    "id": "manual-devops",
+    "versao": "1",
+    "curso": "DevOps e Integração Contínua",
+    "texto": "O manual de entregas prevê integração contínua com build, testes e publicação versionada de artefatos. O curso DevOps e Integração Contínua cobre pipelines, imagens de contêiner, Docker e critérios de prontidão para liberar uma versão.\n\nPara melhorar a rastreabilidade, associe cada execução de pipeline ao commit e à imagem correspondente. Exercite recuperação de dependências e sinais de health check para detectar indisponibilidade."
+  }
+]
