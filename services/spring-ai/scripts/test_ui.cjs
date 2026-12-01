@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require(process.env.AF_PLAYWRIGHT || "playwright");
-const root = path.resolve(__dirname, "../../../src/main/resources/static/af/ia");
+const root = path.resolve(__dirname, "../../../src/main/resources/static");
 const origin = "http://127.0.0.1:32765";
 const acaoId = "826bda15-cb69-4126-b242-2d8b5fe4e95c";
 const metaId = "9a6afe07-01e5-429c-a001-fac1f9be1c9e";
@@ -20,15 +20,19 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.route(origin + "/**", async route => {
       const req = route.request();
       const pathname = new URL(req.url()).pathname;
-      if (pathname.startsWith("/af/ia/")) {
-        const file = pathname.split("/").at(-1);
-        const mime = { "index.html": "text/html", "orientacao.js": "application/javascript", "orientacao.css": "text/css" };
-        if (Object.hasOwn(mime, file)) return route.fulfill({ contentType: mime[file] + "; charset=utf-8", body: fs.readFileSync(path.join(root, file)) });
+      if (pathname.startsWith("/af/")) {
+        const mime = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css" };
+        if (Object.hasOwn(mime, path.extname(pathname))) return route.fulfill({
+          contentType: mime[path.extname(pathname)] + "; charset=utf-8", body: fs.readFileSync(path.join(root, pathname)),
+        });
       }
+      if (pathname === "/api/af/sessao") return route.fulfill({
+        json: { usuario: "ana", nome: "Ana (Laboratório AF)", alunoId: 7 },
+      });
       if (req.method() !== "POST") return route.abort();
       const input = req.postDataJSON();
       calls.push([pathname, req.headers()["idempotency-key"], input]);
-      assert.equal(req.headers().authorization, "Bearer fixture.jwt.browser");
+      assert.equal(req.headers().authorization, undefined);
       if (pathname.endsWith("/recomendacoes")) {
         assert.equal(input.alunoId, 7);
         await delay(300);
@@ -52,13 +56,8 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.equal(await page.locator(":focus").getAttribute("id"), "objetivo");
     await page.locator("#objetivo").fill("Melhorar testes automatizados");
     assert.equal(await page.locator("#objetivo").evaluate(field => getComputedStyle(field).resize), "none");
-    await page.locator("#aluno").fill("7");
-    await page.locator("#token").fill("fixture.jwt.browser");
-    assert.equal(await page.locator("#token").getAttribute("type"), "password");
-    await page.getByRole("button", { name: "Mostrar token de acesso" }).click();
-    assert.equal(await page.locator("#token").getAttribute("type"), "text");
-    await page.getByRole("button", { name: "Ocultar token de acesso" }).click();
-    assert.equal(await page.locator("#token").getAttribute("type"), "password");
+    await page.locator("#orientacao-sessao").getByText(/colaborador #7/).waitFor();
+    assert.equal(await page.locator("input[type=password]").count(), 0);
     await page.locator("#recomendar").click();
     await page.waitForFunction(() => document.querySelector("#recomendacoes-estado").textContent.includes("Buscando"));
     await page.getByText("Estruture cenários de regressão com JUnit.").waitFor();
@@ -87,7 +86,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ browser: browser.version(), viewports: [1280, 390], calls: calls.length,
-      checks: ["keyboard", "validation", "textarea resize disabled", "masked JWT", "loading", "source URL", "success",
+      checks: ["keyboard", "validation", "textarea resize disabled", "shared session", "loading", "source URL", "success",
         "transient retry same key", "refusal", "no evidence", "503", "no horizontal scroll", "no local/session storage"] }));
   } finally {
     await browser.close();

@@ -1,0 +1,25 @@
+{
+  "executadoEm": "2026-11-30T23:05:35.209531Z",
+  "alvo": "http://127.0.0.1:60751/internal/v1/classificacoes",
+  "ambiente": {
+    "sistema": "Windows-11-10.0.26100-SP0",
+    "python": "3.12.14",
+    "cpus": 12
+  },
+  "parametros": {
+    "usuariosSimultaneos": 300,
+    "requisicoesPorUsuario": 3,
+    "totalRequisicoes": 900
+  },
+  "resultados": {
+    "duracaoTotalSegundos": 6.057,
+    "throughputReqPorSegundo": 148.59,
+    "latenciaMediaMs": 1854.94,
+    "p50Ms": 1059.96,
+    "p95Ms": 4836.8,
+    "p99Ms": 5375.44,
+    "erros": 0,
+    "taxaErrosPercent": 0.0,
+    "rnf01AtendidoP95Ate2000ms": false
+  }
+}

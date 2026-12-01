@@ -2,13 +2,13 @@
 
 A referência acadêmica é o Estudo de Caso 1 do `AF_Facens_v3.pdf`, páginas 1 a 3. O termo **colaborador** do enunciado corresponde ao **aluno** cadastrado no Core. Os identificadores abaixo pertencem à AF. Os ADRs históricos usam uma numeração própria do B1.
 
-| ID | Requisito | Responsável | Situação nesta fase e aceite futuro |
+| ID | Requisito | Responsável | Implementação e verificação |
 | --- | --- | --- | --- |
-| RF01 | Cadastrar e consultar colaboradores e cursos | Base compartilhada | Reaproveitar o cadastro e as consultas de alunos e cursos. Revalidar pelo gateway. |
-| RF02 | Classificar o nível de competência com ML | Gabriel Baldi | Planejado. Inferir com um modelo treinado e identificado por versão. Exibir nível e confiança por competência. |
-| RF03 | Recomendar cursos com RAG sobre documentos institucionais | Higor Aranda | Planejado. Recuperar trechos de um corpus permitido, gerar recomendações fundamentadas e citar os trechos associados a cursos válidos. |
-| RF04 | Coordenar orientação e acompanhamento com autorização do usuário | Higor Aranda | Planejado. Exibir a ação e seus efeitos antes da decisão do titular. Demonstrar recusa, expiração e repetição da aprovação sem efeitos duplicados. |
-| RF05 | Acompanhar solicitações de treinamento de modelos | Gabriel Baldi | Planejado. Solicitar treinamento assíncrono e consultar lista e detalhe, incluindo sucesso ou falha com motivo seguro para exibição. |
+| RF01 | Cadastrar e consultar colaboradores e cursos | Base compartilhada | Cadastro e consulta exercitados no Core e no navegador. Verificação pelo gateway pendente. |
+| RF02 | Classificar o nível de competência com ML | Gabriel Baldi | Core e FastAPI nativos devolveram nível, confiança e versão do modelo. Verificação pelo gateway pendente. |
+| RF03 | Recomendar cursos com RAG sobre documentos institucionais | Higor Aranda | Ollama real retornou recomendação e fonte verificável. Persistência pgvector pendente. |
+| RF04 | Coordenar orientação e acompanhamento com autorização do usuário | Higor Aranda | Tool calling, proposta e retomada de autorização exercitados com Ollama e H2. Recusa e expiração cobertas pelas suítes. |
+| RF05 | Acompanhar solicitações de treinamento de modelos | Gabriel Baldi | Cadastro, lista, detalhe e deduplicação HTTP verificados no Core. Pipeline do worker coberto por pytest. Cenário com RabbitMQ pendente. |
 
 | ID | Requisito não funcional | Verificação prevista para a entrega |
 | --- | --- | --- |
@@ -21,8 +21,8 @@ A referência acadêmica é o Estudo de Caso 1 do `AF_Facens_v3.pdf`, páginas 1
 ## Funcionalidades existentes
 
 - Cadastro e consulta de alunos e cursos, conclusão, histórico, bônus e ranking no Core.
-- Tela Vue para cadastro e cálculo de nota, com chamadas HTTP na mesma origem.
+- Telas na mesma origem para cadastro, conclusão, bônus, histórico e ranking. A versão Vue está no histórico da AC2.
 - Recomendações determinísticas e assistente de busca textual no FastAPI legado, com fallback no Core.
 - Outbox de notificações via HTTP, IoT via Mosquitto/MQTT com spool SQLite e inbox idempotente, pipelines Jenkins e observabilidade Prometheus/Grafana no laboratório.
 
-Os serviços legados continuam sustentando os fluxos das ACs. As rotas da AF, treinamento, RAG e autorização passam pelos [contratos propostos](CONTRACTS.md). A [baseline](BASELINE.md) registra o que foi efetivamente executado.
+Os serviços legados continuam sustentando os fluxos das ACs. Consulte os [contratos](CONTRACTS.md), a [baseline](BASELINE.md) e a [matriz da integração](evidencias/integracao-final/README.md).

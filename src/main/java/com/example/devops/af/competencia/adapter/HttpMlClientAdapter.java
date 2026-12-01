@@ -33,6 +33,7 @@ public class HttpMlClientAdapter implements MlClientPort {
         this.internalToken = internalToken;
         this.mapper = mapper;
         this.httpClient = HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_1_1)
                 .connectTimeout(Duration.ofMillis(300))
                 .build();
     }

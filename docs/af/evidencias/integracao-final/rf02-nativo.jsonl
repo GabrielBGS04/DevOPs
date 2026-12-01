@@ -1,0 +1,2 @@
+{"caso": "sessao_e_rf02_nativos", "status": 200, "inferencia": {"alunoId": 2, "modeloVersao": "competencias-v1", "classificacoes": [{"codigo": "JAVA", "nivel": "AVANCADO", "confianca": 0.898}]}, "outroTitular": 403}
+{"caso": "recursos_encerrados", "portas": [49265, 49266]}

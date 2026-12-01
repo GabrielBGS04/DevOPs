@@ -1,0 +1,33 @@
+{
+  "executadoEm": "2026-11-30T23:05:35.703350+00:00",
+  "alvo": "http://127.0.0.1:60751/internal/v1/classificacoes",
+  "modo": "ml",
+  "ambienteGerador": {
+    "sistema": "Windows-11-10.0.26100-SP0",
+    "python": "3.12.14",
+    "cpusLogicas": 12
+  },
+  "parametros": {
+    "usuariosSimultaneos": 300,
+    "requisicoesPorUsuario": 3,
+    "totalRequisicoes": 900,
+    "metodo": "barreira inicial, uma conexão HTTP por usuário"
+  },
+  "modelos": [
+    "competencias-v1"
+  ],
+  "resultados": {
+    "duracaoSegundos": 0.237,
+    "throughputReqPorSegundo": 3796.61,
+    "latenciaMediaMs": 58.71,
+    "p50Ms": 50.07,
+    "p95Ms": 140.04,
+    "p99Ms": 181.71,
+    "erros": 0,
+    "errosPorMotivo": {},
+    "taxaErrosPercent": 0.0,
+    "taxaSucessoPercent": 100.0,
+    "taxaSucessoEmAte2sPercent": 100.0,
+    "aprovacaoRNF01": false
+  }
+}

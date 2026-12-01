@@ -1,66 +1,274 @@
 services:
+  credentials:
+    image: alpine:3.22
+    entrypoint: ["/bin/sh", "-eu", "/bootstrap/credentials.sh"]
+    volumes:
+      - ./infra/af/credentials.sh:/bootstrap/credentials.sh:ro
+      - af_db_credentials:/secrets/db
+      - af_core_credentials:/secrets/core
+      - af_ai_credentials:/secrets/ai
+      - af_ml_credentials:/secrets/ml
+      - af_worker_credentials:/secrets/worker
+      - af_broker_credentials:/secrets/broker
+    network_mode: none
+
   db:
-    image: postgres:15-alpine
+    image: pgvector/pgvector:0.8.3-pg15-bookworm
+    restart: unless-stopped
     environment:
       POSTGRES_DB: devops_db
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: admin123
-    ports:
-      - "5432:5432"
+      POSTGRES_PASSWORD_FILE: /run/af/admin
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - af_postgres_data:/var/lib/postgresql/data
+      - af_db_credentials:/run/af:ro
+      - ./infra/af/postgres-init.sh:/docker-entrypoint-initdb.d/10-af.sh:ro
+    depends_on:
+      credentials:
+        condition: service_completed_successfully
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d devops_db"]
+      # O PostgreSQL temporário do entrypoint só aceita socket Unix.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "devops_db"]
       interval: 5s
-      timeout: 5s
-      retries: 10
+      timeout: 3s
+      retries: 20
 
   app:
     build: .
-    ports:
-      - "8080:8080"
+    restart: unless-stopped
     environment:
+      SPRING_CONFIG_IMPORT: configtree:/run/af/
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/devops_db
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: admin123
+      SPRING_DATASOURCE_USERNAME: skillpath_core
+      MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED: "true"
+      MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE: readinessState,db
+      AF_LAB_ENABLED: "true"
+      AF_ML_URL: http://ml:8000
+      SERVER_TOMCAT_THREADS_MAX: "64"
       B1_IA_URL: http://ia:8001
       B1_NOTIFICACOES_URL: http://integracoes:8002
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx384m
+    volumes:
+      - af_core_credentials:/run/af:ro
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/actuator/health/readiness"]
+      interval: 10s
+      timeout: 3s
+      retries: 15
+      start_period: 45s
+
+  spring-ai:
+    build:
+      context: .
+      dockerfile: services/spring-ai/Dockerfile
+    restart: unless-stopped
+    environment:
+      SPRING_CONFIG_IMPORT: configtree:/run/af/
+      SPRING_PROFILES_ACTIVE: pgvector
+      AF_IA_DATASOURCE_URL: jdbc:postgresql://db:5432/skillpath_ai?currentSchema=rag,public
+      AF_IA_DATASOURCE_USERNAME: skillpath_ai
+      AF_IA_CORE_URL: http://app:8080
+      AF_RAG_PGVECTOR_SCHEMA: rag
+      AF_RAG_PGVECTOR_DIMENSIONS: "1024"
+      AF_RAG_PGVECTOR_INITIALIZE_SCHEMA: "false"
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_CHAT_MODEL: qwen2.5:3b
+      OLLAMA_EMBEDDING_MODEL: bge-m3
+      JAVA_TOOL_OPTIONS: -Xms64m -Xmx256m
+    volumes:
+      - af_ai_credentials:/run/af:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama-init:
+        condition: service_completed_successfully
+
+  ollama:
+    image: ollama/ollama:0.40.19
+    restart: unless-stopped
+    environment:
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  ollama-init:
+    image: ollama/ollama:0.40.19
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        for model in qwen2.5:3b bge-m3; do
+          ollama show "$$model" >/dev/null 2>&1 || ollama pull "$$model"
+        done
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  rabbitmq:
+    image: rabbitmq:4.2.5-alpine
+    hostname: rabbitmq
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        export RABBITMQ_DEFAULT_PASS="$$(cat /run/af/password)"
+        exec docker-entrypoint.sh rabbitmq-server
+    environment:
+      RABBITMQ_DEFAULT_USER: skillpath
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+      - af_broker_credentials:/run/af:ro
+    depends_on:
+      credentials:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  ml-init:
+    image: skillpath-af-ml:local
+    build: ./services/ml
+    command: ["python", "-c", "from app.ml_pipeline import ModelRegistry; ModelRegistry('/data/models').obter_modelo_ativo()"]
+    environment: &ml-environment
+      ML_MODEL_DIR: /data/models
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    volumes:
+      - ml_models:/data/models
+    network_mode: none
+
+  ml:
+    image: skillpath-af-ml:local
+    pull_policy: never
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        export ML_INTERNAL_TOKEN="$$(cat /run/af/token)"
+        exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4 --backlog 1024 --no-access-log
+    environment: *ml-environment
+    volumes:
+      - ml_models:/data/models
+      - af_ml_credentials:/run/af:ro
+    depends_on:
+      credentials:
+        condition: service_completed_successfully
+      ml-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+
+  ml-worker:
+    image: skillpath-af-ml:local
+    pull_policy: never
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        export RABBITMQ_URL="$$(cat /run/af/url)"
+        exec python -m app.worker
+    environment:
+      <<: *ml-environment
+      ML_WORKER_DB: /data/worker/state.sqlite3
+    volumes:
+      - ml_models:/data/models
+      - ml_worker_state:/data/worker
+      - af_worker_credentials:/run/af:ro
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      ml-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,sqlite3; assert 'app.worker' in open('/proc/1/cmdline').read(); con=sqlite3.connect('file:'+os.environ['ML_WORKER_DB']+'?mode=ro',uri=True); con.execute('SELECT name FROM sqlite_master').fetchone()"]
+      interval: 20s
+      timeout: 4s
+      retries: 4
 
   gateway:
     image: nginx:1.28.3-alpine
+    restart: unless-stopped
     ports:
       - "127.0.0.1:8088:80"
     volumes:
       - ./infra/gateway/default.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
-      - app
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
 
   ia:
     image: b1-ia:${B1_IMAGE_TAG:-local}
     build: ./services/ia
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2).close()"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
 
   integracoes:
     image: b1-integracoes:${B1_IMAGE_TAG:-local}
     build: ./services/integracoes
+    restart: unless-stopped
     environment:
       B1_MQTT_ENABLED: "true"
       MQTT_HOST: mqtt
       CORE_BASE_URL: http://app:8080
     depends_on:
-      - mqtt
+      mqtt:
+        condition: service_healthy
     volumes:
       - integracoes_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=2).close()"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
 
   mqtt:
     image: eclipse-mosquitto:2.0.22
+    restart: unless-stopped
     volumes:
       - ./infra/mqtt/mosquitto.container.conf:/mosquitto/config/mosquitto.conf:ro
       - mqtt_data:/mosquitto/data
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "127.0.0.1", "-t", "health/mqtt", "-n", "-q", "1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
 
 volumes:
-  postgres_data:
+  af_postgres_data:
+  af_db_credentials:
+  af_core_credentials:
+  af_ai_credentials:
+  af_ml_credentials:
+  af_worker_credentials:
+  af_broker_credentials:
+  ollama_models:
+  rabbitmq_data:
+  ml_models:
+  ml_worker_state:
   integracoes_data:
   mqtt_data:

@@ -1,394 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SkillPath AI — Machine Learning e Treinamento (RF02 / RF05)</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --ok: #10b981;
-      --warn: #f59e0b;
-      --err: #ef4444;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
-    header {
-      background: #020617; border-bottom: 1px solid var(--border);
-      padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-    }
-    header h1 { margin: 0; font-size: 1.2rem; }
-    header a { color: #93c5fd; text-decoration: none; font-size: 0.9rem; }
-    main { max-width: 1120px; margin: 24px auto; padding: 0 16px 48px; display: grid; gap: 20px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
-    .card h2 { margin: 0 0 12px; font-size: 1.05rem; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
-    input, select, button {
-      border-radius: 6px; border: 1px solid var(--border); background: #0f172a; color: var(--text);
-      padding: 8px 10px; font-size: 0.9rem;
-    }
-    input, select { width: 100%; }
-    button {
-      background: var(--primary); border-color: var(--primary); cursor: pointer; font-weight: 600;
-    }
-    button:hover { background: var(--primary-hover); }
-    button.secondary { background: transparent; border-color: var(--border); color: var(--text); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .row { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
-    .row > div { flex: 1; min-width: 140px; }
-    .comp-item { display: grid; grid-template-columns: 2fr 1fr auto; gap: 8px; margin-bottom: 8px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; }
-    .badge {
-      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
-    }
-    .b-ok { background: rgba(16,185,129,0.2); color: #6ee7b7; }
-    .b-warn { background: rgba(245,158,11,0.2); color: #fcd34d; }
-    .b-err { background: rgba(239,68,68,0.2); color: #fca5a5; }
-    .b-info { background: rgba(59,130,246,0.2); color: #93c5fd; }
-    .alert { padding: 10px 12px; border-radius: 6px; margin-top: 12px; font-size: 0.88rem; }
-    .alert-err { background: rgba(239,68,68,0.15); border: 1px solid var(--err); color: #fecaca; }
-    .alert-ok { background: rgba(16,185,129,0.15); border: 1px solid var(--ok); color: #a7f3d0; }
-    .muted { color: var(--muted); font-size: 0.85rem; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Competências e treinamentos | SkillPath AI</title>
+  <link rel="stylesheet" href="/af/ia/orientacao.css">
+  <link rel="stylesheet" href="/af/site.css">
+  <script src="/af/site.js" defer></script>
+  <script src="/af/ml.js" defer></script>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>SkillPath AI — Machine Learning &amp; Treinamento</h1>
-      <span class="muted">Módulo Gabriel Baldi · RF02 (Classificação ML) e RF05 (Treinamento Assíncrono RabbitMQ)</span>
-    </div>
-    <a href="/">← Voltar para a aplicação principal</a>
-  </header>
-
-  <main>
-    <!-- Sessão / Token JWT -->
-    <section class="card">
-      <h2>Sessão de Demonstração (Bearer JWT)</h2>
-      <div class="row">
-        <div>
-          <label for="subInput">Usuário (sub)</label>
-          <input id="subInput" value="gabriel.baldi" />
-        </div>
-        <div>
-          <label for="alunoIdInput">ID do Aluno (Core)</label>
-          <input id="alunoIdInput" type="number" min="1" value="1" />
-        </div>
-        <div>
-          <label for="secretInput">Segredo HS256 (ambiente acadêmico)</label>
-          <input id="secretInput" value="skillpath-af-jwt-dev-secret-2026" />
-        </div>
-        <div style="flex:0 0 auto;">
-          <button type="button" id="btnGerarToken">Gerar Token Dev</button>
-        </div>
+  <a class="atalho" href="#conteudo">Ir para o conteúdo</a>
+  <header class="cabecalho" data-site-header></header>
+  <main class="limite" id="conteudo">
+    <header class="introducao">
+      <h1>Competências e treinamentos</h1>
+      <p>Avalie conhecimentos e acompanhe a atualização do modelo.</p>
+    </header>
+    <p class="mensagem" id="ml-sessao" role="status">Verificando sessão…</p>
+    <div id="ml-conteudo" hidden>
+      <div class="grade-plataforma">
+        <section class="painel">
+          <h2>Classificar competências</h2>
+          <form id="classificacao" novalidate>
+            <div id="comp-lista"></div>
+            <div class="barra-acoes">
+              <button type="button" class="botao neutro" id="comp-adicionar">Adicionar competência</button>
+              <button type="submit" class="botao principal">Classificar agora</button>
+            </div>
+          </form>
+          <p id="classificacao-estado" class="mensagem" role="status"></p>
+          <div id="classificacao-resultado" class="tabela-rolagem"></div>
+        </section>
+        <section class="painel">
+          <h2>Solicitar treinamento</h2>
+          <form id="treinamento" novalidate>
+            <p>Dataset sintético de competências acadêmicas.</p>
+            <label>Versão do dataset
+              <select id="dataset-versao">
+                <option value="1">Versão 1</option>
+                <option value="2">Versão 2</option>
+              </select>
+            </label>
+            <div class="barra-acoes">
+              <button class="botao principal" type="submit">Solicitar treinamento</button>
+              <button class="botao neutro" type="button" id="nova-solicitacao">Preparar nova solicitação</button>
+            </div>
+          </form>
+          <p id="treinamento-estado" class="mensagem" role="status"></p>
+        </section>
       </div>
-      <div style="margin-top: 10px;">
-        <label for="tokenInput">Authorization Bearer Token</label>
-        <input id="tokenInput" class="mono" placeholder="Clique em 'Gerar Token Dev' ou cole um JWT válido" />
-      </div>
-    </section>
-
-    <div class="grid-2">
-      <!-- RF02 -->
-      <section class="card">
-        <h2>RF02 — Classificação de Competências (ML)</h2>
-        <p class="muted">Envia competências ao Core Spring Boot, que valida titularidade e consulta o modelo Scikit-learn via FastAPI.</p>
-
-        <div id="compList"></div>
-        <div class="row" style="margin-top: 8px;">
-          <button type="button" class="secondary" id="btnAddComp">+ Adicionar competência</button>
-          <button type="button" id="btnClassificar">Classificar agora</button>
-        </div>
-
-        <div id="rf02Feedback"></div>
-        <div id="rf02Resultado"></div>
-      </section>
-
-      <!-- RF05 -->
-      <section class="card">
-        <h2>RF05 — Solicitar Treinamento Assíncrono</h2>
-        <p class="muted">Persiste o job com Outbox transacional e publica na fila durável do RabbitMQ (HTTP 202), mesmo com o serviço de ML offline.</p>
-
-        <div class="row">
-          <div>
-            <label for="datasetId">Dataset</label>
-            <select id="datasetId">
-              <option value="competencias-academico">competencias-academico</option>
+      <section class="painel">
+        <h2>Acompanhar treinamentos</h2>
+        <div class="barra-acoes">
+          <label>Status
+            <select id="filtro-status">
+              <option value="">Todos</option><option value="QUEUED">Em fila</option>
+              <option value="RUNNING">Em processamento</option><option value="COMPLETED">Concluído</option>
+              <option value="FAILED">Falhou</option>
             </select>
-          </div>
-          <div>
-            <label for="datasetVersao">Versão</label>
-            <select id="datasetVersao">
-              <option value="1">1 (180 amostras/comp)</option>
-              <option value="2">2 (240 amostras/comp)</option>
-            </select>
-          </div>
+          </label>
+          <button type="button" class="botao neutro" id="atualizar-jobs">Atualizar lista</button>
         </div>
-        <div class="row" style="margin-top: 10px;">
-          <div>
-            <label for="idemKey">Idempotency-Key</label>
-            <input id="idemKey" class="mono" />
-          </div>
-          <div style="flex:0 0 auto;">
-            <button type="button" class="secondary" id="btnNovaChave">Nova chave</button>
-          </div>
-          <div style="flex:0 0 auto;">
-            <button type="button" id="btnTreinar">Solicitar treinamento</button>
-          </div>
-        </div>
-
-        <div id="rf05Feedback"></div>
+        <p id="jobs-estado" class="mensagem" role="status"></p>
+        <div class="tabela-rolagem" id="jobs-tabela"></div>
+        <div id="job-detalhe" class="mensagem" aria-live="polite" hidden></div>
       </section>
     </div>
-
-    <!-- Lista de Treinamentos -->
-    <section class="card">
-      <div class="row" style="justify-content: space-between; align-items: center;">
-        <h2 style="margin:0;">Acompanhamento de Treinamentos (RF05)</h2>
-        <div class="row" style="flex:0 0 auto;">
-          <select id="filtroStatus" style="width:auto;">
-            <option value="">Todos os status</option>
-            <option value="QUEUED">QUEUED</option>
-            <option value="RUNNING">RUNNING</option>
-            <option value="COMPLETED">COMPLETED</option>
-            <option value="FAILED">FAILED</option>
-          </select>
-          <button type="button" class="secondary" id="btnAtualizarJobs">Atualizar lista</button>
-        </div>
-      </div>
-
-      <div id="jobsFeedback"></div>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Job ID</th>
-              <th>Dataset</th>
-              <th>Status</th>
-              <th>Modelo / Falha</th>
-              <th>Atualizado em</th>
-            </tr>
-          </thead>
-          <tbody id="jobsBody">
-            <tr><td colspan="5" class="muted">Nenhum treinamento carregado. Gere o token e clique em "Atualizar lista".</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
   </main>
-
-  <script>
-    const CATALOGO = [
-      "JAVA", "PYTHON", "SPRING_BOOT", "DEVOPS", "DOCKER", "KUBERNETES",
-      "SQL", "TESTES_AUTOMATIZADOS", "ARQUITETURA", "MACHINE_LEARNING", "RABBITMQ", "SEGURANCA"
-    ];
-
-    function b64url(bytes) {
-      let str = "";
-      new Uint8Array(bytes).forEach(b => str += String.fromCharCode(b));
-      return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    }
-
-    async function gerarTokenDev() {
-      const sub = document.getElementById("subInput").value.trim() || "gabriel.baldi";
-      const alunoId = Number(document.getElementById("alunoIdInput").value) || 1;
-      const secret = document.getElementById("secretInput").value;
-      const enc = new TextEncoder();
-
-      const header = b64url(enc.encode(JSON.stringify({ alg: "HS256", typ: "JWT" })));
-      const payload = b64url(enc.encode(JSON.stringify({
-        iss: "skillpath-af",
-        aud: "skillpath-api",
-        sub,
-        alunoId,
-        scope: "ml:classify ml:train",
-        exp: Math.floor(Date.now() / 1000) + 3600
-      })));
-
-      const key = await crypto.subtle.importKey(
-        "raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
-      );
-      const sig = await crypto.subtle.sign("HMAC", key, enc.encode(`${header}.${payload}`));
-      document.getElementById("tokenInput").value = `${header}.${payload}.${b64url(sig)}`;
-    }
-
-    function authHeaders(extra = {}) {
-      const token = document.getElementById("tokenInput").value.trim();
-      return {
-        "Content-Type": "application/json",
-        ...(token ? { "Authorization": `Bearer ${token}` } : {}),
-        ...extra
-      };
-    }
-
-    function formatProblem(data, status) {
-      const code = data?.code || `HTTP_${status}`;
-      const title = data?.title || "Erro ao comunicar com o servidor";
-      const viol = Array.isArray(data?.violations)
-        ? " · " + data.violations.map(v => `${v.field}: ${v.code}`).join(", ")
-        : "";
-      return `[${status} ${code}] ${title}${viol}`;
-    }
-
-    function addCompRow(codigo = "JAVA", pontuacao = 82) {
-      const div = document.createElement("div");
-      div.className = "comp-item";
-      const options = CATALOGO.map(c => `<option value="${c}" ${c === codigo ? "selected" : ""}>${c}</option>`).join("");
-      div.innerHTML = `
-        <select class="comp-codigo">${options}</select>
-        <input class="comp-pontuacao" type="number" min="0" max="100" step="1" value="${pontuacao}" />
-        <button type="button" class="secondary" onclick="this.parentElement.remove()">✕</button>
-      `;
-      document.getElementById("compList").appendChild(div);
-    }
-
-    function badgeNivel(nivel) {
-      if (nivel === "AVANCADO") return `<span class="badge b-ok">${nivel}</span>`;
-      if (nivel === "INTERMEDIARIO") return `<span class="badge b-info">${nivel}</span>`;
-      return `<span class="badge b-warn">${nivel}</span>`;
-    }
-
-    function badgeStatus(st) {
-      if (st === "COMPLETED") return `<span class="badge b-ok">${st}</span>`;
-      if (st === "FAILED") return `<span class="badge b-err">${st}</span>`;
-      if (st === "RUNNING") return `<span class="badge b-info">${st}</span>`;
-      return `<span class="badge b-warn">${st}</span>`;
-    }
-
-    async function classificar() {
-      const fb = document.getElementById("rf02Feedback");
-      const out = document.getElementById("rf02Resultado");
-      const btn = document.getElementById("btnClassificar");
-      fb.innerHTML = `<p class="muted">Classificando...</p>`;
-      out.innerHTML = "";
-      btn.disabled = true;
-
-      const alunoId = Number(document.getElementById("alunoIdInput").value);
-      const competencias = Array.from(document.querySelectorAll(".comp-item")).map(el => ({
-        codigo: el.querySelector(".comp-codigo").value,
-        pontuacao: Number(el.querySelector(".comp-pontuacao").value)
-      }));
-
-      try {
-        const resp = await fetch("/api/af/competencias/classificar", {
-          method: "POST",
-          headers: authHeaders(),
-          body: JSON.stringify({ alunoId, competencias })
-        });
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok) {
-          fb.innerHTML = `<div class="alert alert-err">${formatProblem(data, resp.status)}</div>`;
-          return;
-        }
-        fb.innerHTML = `<div class="alert alert-ok">Modelo utilizado: <strong>${data.modeloVersao}</strong> (Aluno #${data.alunoId})</div>`;
-        const rows = data.classificacoes.map(c => `
-          <tr>
-            <td class="mono">${c.codigo}</td>
-            <td>${badgeNivel(c.nivel)}</td>
-            <td>${(c.confianca * 100).toFixed(1)}%</td>
-          </tr>`).join("");
-        out.innerHTML = `<table><thead><tr><th>Competência</th><th>Nível</th><th>Confiança</th></tr></thead><tbody>${rows}</tbody></table>`;
-      } catch (e) {
-        fb.innerHTML = `<div class="alert alert-err">Serviço indisponível: ${e.message}</div>`;
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    async function solicitarTreinamento() {
-      const fb = document.getElementById("rf05Feedback");
-      const btn = document.getElementById("btnTreinar");
-      fb.innerHTML = `<p class="muted">Enviando solicitação...</p>`;
-      btn.disabled = true;
-
-      const datasetId = document.getElementById("datasetId").value;
-      const datasetVersao = document.getElementById("datasetVersao").value;
-      const idemKey = document.getElementById("idemKey").value.trim();
-
-      try {
-        const resp = await fetch("/api/af/treinamentos", {
-          method: "POST",
-          headers: authHeaders({ "Idempotency-Key": idemKey }),
-          body: JSON.stringify({ datasetId, datasetVersao })
-        });
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok) {
-          fb.innerHTML = `<div class="alert alert-err">${formatProblem(data, resp.status)}</div>`;
-          return;
-        }
-        const tipo = resp.status === 202 ? "Criado (HTTP 202)" : "Retornado por idempotência (HTTP 200)";
-        fb.innerHTML = `<div class="alert alert-ok">${tipo} · Job <span class="mono">${data.id}</span> · Status: <strong>${data.status}</strong></div>`;
-        await carregarJobs();
-      } catch (e) {
-        fb.innerHTML = `<div class="alert alert-err">Serviço indisponível: ${e.message}</div>`;
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    async function carregarJobs() {
-      const fb = document.getElementById("jobsFeedback");
-      const body = document.getElementById("jobsBody");
-      const status = document.getElementById("filtroStatus").value;
-      const qs = status ? `?status=${encodeURIComponent(status)}` : "";
-      fb.innerHTML = "";
-
-      try {
-        const resp = await fetch(`/api/af/treinamentos${qs}`, { headers: authHeaders() });
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok) {
-          fb.innerHTML = `<div class="alert alert-err">${formatProblem(data, resp.status)}</div>`;
-          return;
-        }
-        if (!data.items || data.items.length === 0) {
-          body.innerHTML = `<tr><td colspan="5" class="muted">Nenhum treinamento encontrado para este usuário.</td></tr>`;
-          return;
-        }
-        body.innerHTML = data.items.map(j => {
-          const detalhe = j.modeloVersao
-            ? `<span class="mono">${j.modeloVersao}</span>`
-            : (j.falha ? `<span class="muted">${j.falha.codigo}: ${j.falha.mensagem}</span>` : "—");
-          return `
-            <tr>
-              <td class="mono">${j.id}</td>
-              <td class="mono">${j.datasetId}@${j.datasetVersao}</td>
-              <td>${badgeStatus(j.status)}</td>
-              <td>${detalhe}</td>
-              <td class="mono">${j.atualizadoEm}</td>
-            </tr>`;
-        }).join("");
-      } catch (e) {
-        fb.innerHTML = `<div class="alert alert-err">Falha ao consultar treinamentos: ${e.message}</div>`;
-      }
-    }
-
-    function novaChaveIdem() {
-      document.getElementById("idemKey").value = crypto.randomUUID();
-    }
-
-    document.getElementById("btnGerarToken").addEventListener("click", gerarTokenDev);
-    document.getElementById("btnAddComp").addEventListener("click", () => addCompRow("DOCKER", 55));
-    document.getElementById("btnClassificar").addEventListener("click", classificar);
-    document.getElementById("btnTreinar").addEventListener("click", solicitarTreinamento);
-    document.getElementById("btnAtualizarJobs").addEventListener("click", carregarJobs);
-    document.getElementById("btnNovaChave").addEventListener("click", novaChaveIdem);
-    document.getElementById("filtroStatus").addEventListener("change", carregarJobs);
-
-    // Estado inicial
-    addCompRow("JAVA", 88);
-    addCompRow("DOCKER", 35);
-    addCompRow("SQL", 62);
-    novaChaveIdem();
-    gerarTokenDev();
-  </script>
 </body>
 </html>

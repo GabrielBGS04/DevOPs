@@ -1,2 +1,6 @@
 /mvnw text eol=lf
 *.cmd text eol=crlf
+/infra/af/*.sh text eol=lf
+if (-not (Test-Path .gitattributes) -or -not (Select-String -Path .gitattributes -Pattern '\*\.sh' -Quiet)) {
+    Add-Content -Path .gitattributes -Value "*.sh text eol=lf"
+}

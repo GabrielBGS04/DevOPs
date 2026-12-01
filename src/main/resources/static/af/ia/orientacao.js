@@ -2,10 +2,19 @@
 
 const form = document.querySelector("#orientacao");
 const objetivo = document.querySelector("#objetivo");
-const aluno = document.querySelector("#aluno");
 const limite = document.querySelector("#limite-cursos");
-const token = document.querySelector("#token");
-const verToken = document.querySelector("#ver-token");
+const estadoSessao = document.querySelector("#orientacao-sessao");
+let alunoId;
+SkillPath.session.then(user => {
+  alunoId = user?.alunoId;
+  form.hidden = !user;
+  estadoSessao.textContent = user ? `${user.nome} · colaborador #${alunoId}` : "Entre no laboratório para consultar a orientação. ";
+  if (!user) {
+    const link = SkillPath.node("a", "Entrar no laboratório");
+    link.href = "/#sessao";
+    estadoSessao.append(link);
+  }
+});
 const dataLocal = new Intl.DateTimeFormat("pt-BR", {
   dateStyle: "medium",
   timeStyle: "short",
@@ -28,8 +37,8 @@ const erroPorCodigo = {
 
 const erroPorStatus = {
   400: "Verifique os dados enviados e tente novamente.",
-  401: "O token de acesso está ausente, expirado ou inválido. Informe um token válido.",
-  403: "O token não autoriza esta operação para o aluno informado.",
+  401: "Sua sessão expirou. Entre novamente no laboratório.",
+  403: "Sua sessão não permite esta operação.",
   404: "O aluno ou o recurso solicitado não foi encontrado.",
   409: "A ação está em um estado diferente do esperado. Proponha um novo plano.",
   422: "Revise os dados enviados antes de tentar novamente.",
@@ -78,34 +87,23 @@ function erroDeCampo(campo, texto = "") {
   campo.setAttribute("aria-invalid", String(Boolean(texto)));
 }
 
-function jwt() {
-  const valor = token.value.trim().replace(/^Bearer\s+/i, "");
-  if (valor && !/\s/.test(valor)) return valor;
-  erroDeCampo(token, "Cole o token JWT vinculado ao aluno.");
-  return "";
-}
-
 function contexto(incluirLimite) {
   const meta = objetivo.value.trim();
-  const id = Number(aluno.value.trim());
   const quantidade = limite.value === "" ? 3 : Number(limite.value);
   const erros = [
     [objetivo, !meta || meta.length > 1000 ? "Informe um objetivo de 1 a 1.000 caracteres." : ""],
-    [aluno, !/^\d+$/.test(aluno.value.trim()) || !Number.isSafeInteger(id) || id < 1
-      ? "Use um ID inteiro positivo representável pelo navegador." : ""],
     [limite, incluirLimite && (limite.validity.badInput || !Number.isInteger(quantidade) || quantidade < 1 || quantidade > 10)
       ? "Informe um limite de 1 a 10 cursos." : ""],
   ];
   for (const [campo, texto] of erros) erroDeCampo(campo, texto);
-  const credencial = jwt();
-  const primeiroInvalido = erros.find(([, texto]) => texto)?.[0] ?? (credencial ? null : token);
+  const primeiroInvalido = erros.find(([, texto]) => texto)?.[0];
   if (primeiroInvalido) {
     primeiroInvalido.focus();
     return null;
   }
-  const dados = { alunoId: id, objetivo: meta };
+  const dados = { alunoId, objetivo: meta };
   if (incluirLimite) dados.limite = quantidade;
-  return { dados, credencial };
+  return dados;
 }
 
 function bloquearOperacoes(bloquear) {
@@ -115,17 +113,16 @@ function bloquearOperacoes(bloquear) {
   }
 }
 
-async function post(caminho, dados, credencial, chave) {
+async function post(caminho, dados, chave) {
   const headers = {
     Accept: "application/json, application/problem+json",
     "Content-Type": "application/json",
-    Authorization: `Bearer ${credencial}`,
   };
   if (chave) headers["Idempotency-Key"] = chave;
 
   const resposta = await fetch(caminho, {
     method: "POST",
-    credentials: "omit",
+    credentials: "same-origin",
     redirect: "error",
     headers,
     body: JSON.stringify(dados),
@@ -260,11 +257,6 @@ function criarAcao(acao) {
 
   async function decidir(decisao) {
     if (emAndamento || encerrada || (tentativa && tentativa.decisao !== decisao)) return;
-    const credencial = jwt();
-    if (!credencial) {
-      token.focus();
-      return;
-    }
     if (!globalThis.crypto?.randomUUID) {
       informar(estado, "Abra a página em localhost ou HTTPS para enviar a decisão.", "erro");
       return;
@@ -277,7 +269,6 @@ function criarAcao(acao) {
       const resposta = await post(
         `/api/af/agente/acoes/${encodeURIComponent(acao.acaoId)}/autorizar`,
         { decisao: tentativa.decisao, versao: tentativa.versao },
-        credencial,
         tentativa.chave,
       );
       if (resposta.acaoId !== acao.acaoId) throw new FalhaApi(502);
@@ -304,7 +295,6 @@ function criarAcao(acao) {
       const prefixo = resultadoConfirmado ? "Nova consulta sem confirmação. " : "";
       informar(estado, prefixo + mensagemDeErro(erro), "erro");
       if (erro.status === 409 || erro.status === 404) encerrada = true;
-      if (erro.status === 401) erroDeCampo(token, erroPorStatus[401]);
     } finally {
       bloquearOperacoes(false);
       mostrarControles();
@@ -327,20 +317,7 @@ function renderizarPlano(dados, resposta) {
   else informar(plano.estado, total === 1 ? "1 ação proposta." : `${total} ações propostas.`, "sucesso");
 }
 
-function mostrarToken(mostrar) {
-  token.type = mostrar ? "text" : "password";
-  verToken.textContent = mostrar ? "Ocultar" : "Mostrar";
-  verToken.setAttribute("aria-label", mostrar ? "Ocultar token de acesso" : "Mostrar token de acesso");
-  verToken.setAttribute("aria-pressed", String(mostrar));
-}
-
-verToken.addEventListener("click", () => mostrarToken(token.type === "password"));
-window.addEventListener("pagehide", () => {
-  token.value = "";
-  mostrarToken(false);
-});
-
-for (const campo of [objetivo, aluno, limite, token]) {
+for (const campo of [objetivo, limite]) {
   campo.addEventListener("input", () => erroDeCampo(campo));
 }
 
@@ -363,12 +340,11 @@ form.addEventListener("submit", async evento => {
 
   try {
     const caminho = planejar ? "/api/af/agente/planejar" : "/api/af/recomendacoes";
-    const resposta = await post(caminho, pedido.dados, pedido.credencial);
-    if (planejar) renderizarPlano(pedido.dados, resposta);
-    else renderizarRecomendacoes(pedido.dados, resposta);
+    const resposta = await post(caminho, pedido);
+    if (planejar) renderizarPlano(pedido, resposta);
+    else renderizarRecomendacoes(pedido, resposta);
   } catch (erro) {
     informar(painel.estado, mensagemDeErro(erro), "erro");
-    if (erro.status === 401) erroDeCampo(token, erroPorStatus[401]);
   } finally {
     painel.conteudo.setAttribute("aria-busy", "false");
     bloquearOperacoes(false);

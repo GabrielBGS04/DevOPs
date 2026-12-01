@@ -77,6 +77,14 @@
                 <directory>${project.basedir}/../../src/main/resources/static/af/ia</directory>
                 <targetPath>static/af/ia</targetPath>
             </resource>
+            <resource>
+                <directory>${project.basedir}/../../src/main/resources/static/af</directory>
+                <targetPath>static/af</targetPath>
+                <includes>
+                    <include>site.css</include>
+                    <include>site.js</include>
+                </includes>
+            </resource>
         </resources>
         <plugins>
             <plugin>

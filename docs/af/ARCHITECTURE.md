@@ -1,5 +1,7 @@
 # SkillPath AI — arquitetura proposta
 
+Este documento registra a fundação da AF. O [README da integração](../../README.md#arquitetura-c4) apresenta os diagramas, a implantação e os fluxos da configuração atual.
+
 A [decisão principal](../adr/ADR-007.md) mantém o Core Spring Boot como monólito modular de negócio. Spring AI fica em um executável independente para RAG e orientação. FastAPI atende inferência e compartilha código e imagem com um worker dedicado ao treinamento. O processo de treino pode consumir CPU e memória por mais tempo e tem ciclo de falha diferente das consultas HTTP.
 
 O Core mantém alunos, cursos, histórico, gamificação e ranking. Os módulos AF de competências e treinamentos ficam no Core, que valida o aluno, controla acesso e persiste o estado público dos jobs. Spring AI se responsabiliza por recuperação de documentos, geração fundamentada, planejamento e auditoria de autorizações. O Core valida e aplica os efeitos de negócio autorizados. Cada serviço usa APIs ou eventos para acessar dados de outra capacidade.

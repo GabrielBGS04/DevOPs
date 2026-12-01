@@ -4,6 +4,7 @@ COPY services/spring-ai/pom.xml services/spring-ai/pom.xml
 RUN mvn -B -ntp -f services/spring-ai/pom.xml dependency:go-offline
 COPY services/spring-ai/src services/spring-ai/src
 COPY src/main/resources/static/af/ia src/main/resources/static/af/ia
+COPY src/main/resources/static/af/site.css src/main/resources/static/af/site.js src/main/resources/static/af/
 RUN mvn -B -ntp -f services/spring-ai/pom.xml -DskipTests package
 
 FROM eclipse-temurin:17-jre-alpine

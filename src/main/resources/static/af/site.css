@@ -1,0 +1,48 @@
+.marca { text-decoration: none; white-space: nowrap; }
+nav a[aria-current="page"] { color: var(--verde); text-decoration: underline; text-underline-offset: 0.25em; }
+.sessao-topo { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-size: .88rem; font-weight: 700; }
+.sessao-topo p:empty { display: none; }
+.cabecalho-conteudo { padding-block: .65rem; }
+.introducao .descricao { max-width: 48ch; }
+.atalhos-plataforma { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem; }
+.atalhos-plataforma a { display: inline-flex; align-items: center; text-decoration: none; }
+.grade-plataforma { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1rem; }
+.painel { min-width: 0; }
+.painel h2 { margin-bottom: .65rem; }
+.painel form, .pilha { display: grid; gap: .75rem; }
+.painel form label { display: block; font-weight: 700; }
+.barra-acoes, .painel form.barra-acoes { display: flex; align-items: end; flex-wrap: wrap; gap: .6rem; }
+.barra-acoes > label { flex: 1 1 10rem; }
+.painel input, select { font: inherit; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda-campo); border-radius: .5rem; min-height: 2.75rem; padding: .55rem .75rem; width: 100%; }
+.painel input, .painel select { display: block; margin-top: .3rem; }
+[aria-invalid="true"] { border-color: var(--erro-texto) !important; }
+input, select { max-width: 100%; min-width: 0; }
+.tabela-rolagem { overflow-x: auto; margin-top: .75rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .55rem .6rem; border-bottom: 1px solid var(--borda); }
+th { color: var(--marinho); }
+.lista-cadastros { margin: .75rem 0 0; padding-left: 1.25rem; }
+.mensagem:empty, .lista-cadastros:empty { display: none; }
+.bloco { margin-block: 1.25rem; }
+.comp-item { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(4.25rem, .55fr) auto; align-items: end; gap: .5rem; margin-bottom: .55rem; }
+.comp-item label { min-width: 0; display: block; }
+.comp-item button { align-self: end; }
+.chave { font: .86rem ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.painel .campo { min-width: 0; }
+#job-detalhe { display: block; overflow-wrap: anywhere; }
+@media (max-width: 740px) {
+  .grade-plataforma { grid-template-columns: 1fr; }
+  .cabecalho-conteudo { gap: .2rem .75rem; }
+  .cabecalho-conteudo nav { order: 2; width: 100%; }
+  .cabecalho-conteudo nav a { min-height: 2.25rem; }
+}
+@media (max-width: 420px) {
+  .comp-item { grid-template-columns: minmax(0, 1fr) minmax(0, .5fr); }
+  .comp-item button { justify-self: start; }
+  #classificacao-resultado table { font-size: .87rem; }
+  #classificacao-resultado th, #classificacao-resultado td { padding-inline: .4rem; }
+  #jobs-tabela thead { position: absolute; inset-inline-start: -9999px; }
+  #jobs-tabela tr { display: grid; padding-block: .5rem; border-bottom: 1px solid var(--borda); }
+  #jobs-tabela td { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: .5rem; padding: .35rem 0; border: 0; align-items: center; }
+  #jobs-tabela td::before { content: attr(data-label); font-size: .85rem; font-weight: 700; }
+}

@@ -173,7 +173,7 @@ def executar_worker() -> None:
             declarar_topologia(channel)
             channel.confirm_delivery()
             channel.basic_qos(prefetch_count=1)
-            logger.info("ml-worker conectado ao RabbitMQ em %s", amqp_url)
+            logger.info("ml-worker conectado ao RabbitMQ")
 
             def publicar_evento(routing_key: str, event_id: str, correlation_id: str, payload_json: str) -> None:
                 props = pika.BasicProperties(
@@ -209,7 +209,7 @@ def executar_worker() -> None:
                     connection.process_data_events(time_limit=1.0)
                     time.sleep(0.5)
         except Exception as exc:
-            logger.error("Conexão RabbitMQ interrompida (%s). Reconectando em 3s...", exc)
+            logger.error("Conexão RabbitMQ interrompida (%s). Reconectando em 3s...", type(exc).__name__)
             time.sleep(3)
 
 

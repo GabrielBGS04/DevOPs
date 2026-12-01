@@ -1,0 +1,384 @@
+{
+  "versao": 1,
+  "baseSha": "706a5512536434ddde9eddb6d1aeedfd0023a319",
+  "branchOrigem": "af/final-integration",
+  "referenciasLocaisConferidas": [
+    "HEAD",
+    "main",
+    "origin/main"
+  ],
+  "resumo": {
+    "adicionados": 28,
+    "modificados": 25,
+    "removidos": 0,
+    "arquivosIntegracao": 53,
+    "entradasZip": 55
+  },
+  "arquivos": [
+    {
+      "caminho": ".gitattributes",
+      "acao": "modificado",
+      "bytes": 65,
+      "sha256": "10053950b84a563e7680f1a77acff6fdd4e667c8fbe02737fdabb3db533138ff",
+      "blobGitNaBase": "3b41682ac579fafb665abb4dfcdaa6aaaa712184"
+    },
+    {
+      "caminho": "README-AC1-AC2.md",
+      "acao": "adicionado",
+      "bytes": 10269,
+      "sha256": "89de65f8681735706b758f3318a9bd1b5911970105f8b2cb7ea383917b872624"
+    },
+    {
+      "caminho": "README.md",
+      "acao": "modificado",
+      "bytes": 17487,
+      "sha256": "928a6701d120bca9bd4c694931238f467f30e8c1244f5bb4e5f33a7e154311ef",
+      "blobGitNaBase": "5b36e00274515e3b717440d7904f19f7959f8b5c"
+    },
+    {
+      "caminho": "docker-compose.yml",
+      "acao": "modificado",
+      "bytes": 8223,
+      "sha256": "71a91a22c73975ffc2a3270b2d114db87ce18a3380733ee24897289bf491927b",
+      "blobGitNaBase": "4685a2f45968b5e45d1381b4dcea436bd39dfd0c"
+    },
+    {
+      "caminho": "docs/adr/ADR-007.md",
+      "acao": "modificado",
+      "bytes": 3261,
+      "sha256": "fd02425cb1dc7d06b98f4ae3b93fcfd70cd8331975792a7fbc5130b4595cb46c",
+      "blobGitNaBase": "71531a3a2a35faaacb21fd0a7ec400cdab8eb22f"
+    },
+    {
+      "caminho": "docs/af/ARCHITECTURE.md",
+      "acao": "modificado",
+      "bytes": 7288,
+      "sha256": "256da789a7512ce15e252a084d2b7f9ff35088ff344b06c95dea889001ac4801",
+      "blobGitNaBase": "edd05f6ae017d2313922028098380971f5c15469"
+    },
+    {
+      "caminho": "docs/af/CONTRACTS.md",
+      "acao": "modificado",
+      "bytes": 15585,
+      "sha256": "99beaf41610be95c671d5b011efb8776f3d7d777017c385d23dea7b59d12ca7a",
+      "blobGitNaBase": "a511e208b8f445521694fd0276e26154bfd36f2d"
+    },
+    {
+      "caminho": "docs/af/REQUIREMENTS.md",
+      "acao": "modificado",
+      "bytes": 3315,
+      "sha256": "8b4980ae5187e8cf2cabb6e429331b5f9214a593307b4f4b643e8c89faeaa1cc",
+      "blobGitNaBase": "597eead3f575a81e66c7e413b0ca5e17bfba81af"
+    },
+    {
+      "caminho": "docs/af/VALIDACAO-GABRIEL.md",
+      "acao": "adicionado",
+      "bytes": 6639,
+      "sha256": "91226cc26fe41f3fefb8063372189172792f4a3b55cae0646e7fac2a5b05934c"
+    },
+    {
+      "caminho": "docs/af/apresentacao/DEMONSTRACAO.md",
+      "acao": "adicionado",
+      "bytes": 3551,
+      "sha256": "bb14a370ef76e594cf2c5df026ddbc4594c7f1751eee86645cec12e40b173703"
+    },
+    {
+      "caminho": "docs/af/evidencias/integracao-final/README.md",
+      "acao": "adicionado",
+      "bytes": 15605,
+      "sha256": "a9e00e676fc799cf6847a817384ea25450bfe334b6b1d3e4762704520dbe15d6"
+    },
+    {
+      "caminho": "docs/af/evidencias/integracao-final/interface-nativa.json",
+      "acao": "adicionado",
+      "bytes": 233,
+      "sha256": "4411157f455cfd410bc1902cb7e5c860a6b0d15ab704c6daa52006d5910b41e5"
+    },
+    {
+      "caminho": "docs/af/evidencias/integracao-final/rag-agente-nativo.jsonl",
+      "acao": "adicionado",
+      "bytes": 2476,
+      "sha256": "ef2dee9e715b6d93f75312e5e1823e627761d8cbafc3d4c40b05b69a6d4494a3"
+    },
+    {
+      "caminho": "docs/af/evidencias/integracao-final/rf02-nativo.jsonl",
+      "acao": "adicionado",
+      "bytes": 276,
+      "sha256": "3554d128013116db87491058f402a5ad71da765bc2b51b05f0a146ff5e25fd46"
+    },
+    {
+      "caminho": "docs/af/evidencias/integracao-final/rnf01-nativo-core-64-repeticao.json",
+      "acao": "adicionado",
+      "bytes": 876,
+      "sha256": "dfedc2a614ae5f0bf043680c02e912b46ff926656eb6b807a155067b89c9a331"
+    },
+    {
+      "caminho": "docs/af/evidencias/integracao-final/rnf01-nativo-core-64-verificacao-repeticao.json",
+      "acao": "adicionado",
+      "bytes": 875,
+      "sha256": "a9bc0dde7c90031394831dff094699d1fd6737fabff8765f08a8ffd7738d234b"
+    },
+    {
+      "caminho": "docs/af/evidencias/integracao-final/rnf01-nativo-core-64-verificacao.json",
+      "acao": "adicionado",
+      "bytes": 904,
+      "sha256": "1b44657d8eb5d7459dd399fd4ecce10eb3c69da832ba9e714d96379fccb0c9a7"
+    },
+    {
+      "caminho": "docs/af/evidencias/integracao-final/rnf01-nativo-core-64.json",
+      "acao": "adicionado",
+      "bytes": 876,
+      "sha256": "5cf5a82495e43aac633cea9175d061b869277dc007889b5205de2771e48b93c5"
+    },
+    {
+      "caminho": "docs/af/evidencias/integracao-final/rnf01-nativo-core.json",
+      "acao": "adicionado",
+      "bytes": 906,
+      "sha256": "57c2a1f716998aa5effb6818bcd30d6879a06dc1416a9e7f2f12662d74d5ac23"
+    },
+    {
+      "caminho": "docs/af/evidencias/integracao-final/rnf01-nativo-ml-gerador-historico.json",
+      "acao": "adicionado",
+      "bytes": 635,
+      "sha256": "c07f93676b37a891b253436cf0e029269a4c4d25af8d706cdd5faf75b694cfac"
+    },
+    {
+      "caminho": "docs/af/evidencias/integracao-final/rnf01-nativo-ml.json",
+      "acao": "adicionado",
+      "bytes": 867,
+      "sha256": "480f53c36b0eecbfc591d745428fef0b01c98c37c875a6c2b3feb63042883bc9"
+    },
+    {
+      "caminho": "docs/af/evidencias/integracao-final/telas/inicio-nativo-desktop.png",
+      "acao": "adicionado",
+      "bytes": 107213,
+      "sha256": "e26faecb4870e72c8493cc69551ba12faceda86a18c8dedbee9dfcbdcc19469e"
+    },
+    {
+      "caminho": "docs/af/evidencias/integracao-final/telas/ml-nativo-mobile.png",
+      "acao": "adicionado",
+      "bytes": 90531,
+      "sha256": "de8425c46d6c775a60ebc70f6c06689d2c61c7a39b2a3e10524afa753ed2f4e4"
+    },
+    {
+      "caminho": "docs/af/evidencias/integracao-final/testes.json",
+      "acao": "adicionado",
+      "bytes": 761,
+      "sha256": "7b1f17a08205a3159e3c4bc4613a1bba640dc69eaa28fd7d745512fe1f4ac00b"
+    },
+    {
+      "caminho": "infra/af/credentials.sh",
+      "acao": "adicionado",
+      "bytes": 1181,
+      "sha256": "7bd3e7f011901804c4bf1f9b75f473ad4b8cac46b24805f55067d14120a4fae8"
+    },
+    {
+      "caminho": "infra/af/postgres-init.sh",
+      "acao": "adicionado",
+      "bytes": 1440,
+      "sha256": "e3496eeffacc5fe0dd71baa2284f52387361bc50ab527d2a121ed5059bf17119"
+    },
+    {
+      "caminho": "infra/gateway/default.conf",
+      "acao": "modificado",
+      "bytes": 3250,
+      "sha256": "ec47dd6d5fafb3102354d555e6bf5aa328924d3a6e6c9e6b156aedfe5d5a8327",
+      "blobGitNaBase": "a491486d8759313ef152bffa3848ac8e01e259ee"
+    },
+    {
+      "caminho": "scripts/af/diagnostico_nativo.py",
+      "acao": "adicionado",
+      "bytes": 7261,
+      "sha256": "67fe7c7cd2a1321ef0dfb4f13dfbde004c21ea40ca2f38518e8a50497c4d0a3c"
+    },
+    {
+      "caminho": "scripts/af/test_ui.cjs",
+      "acao": "adicionado",
+      "bytes": 5694,
+      "sha256": "55de19f69b79022ace3bfa040060d4f5233a9ae9265c5b0b3de1e37c45dd07d8"
+    },
+    {
+      "caminho": "scripts/af/validar_gateway.py",
+      "acao": "adicionado",
+      "bytes": 10733,
+      "sha256": "673d2a20eb773c111b204fbee5c680447df474b7e4c11c2ff43348985071659f"
+    },
+    {
+      "caminho": "services/ml/Dockerfile",
+      "acao": "modificado",
+      "bytes": 324,
+      "sha256": "ee8b9eaa3b671b8aa95dffca92aecf86712b8f33c5c76103fccb36570fcf7384",
+      "blobGitNaBase": "84768446f230aa8e86af160b161ba9944a5a2cb6"
+    },
+    {
+      "caminho": "services/ml/app/worker.py",
+      "acao": "modificado",
+      "bytes": 8386,
+      "sha256": "f8924d282a69b4e0b5318da8f14f6ddace53c264f1dbcc3059903cce25ac523f",
+      "blobGitNaBase": "daceb704bac71a166abb5df027640d5c80bd80cd"
+    },
+    {
+      "caminho": "services/ml/scripts/load_test_rnf01.py",
+      "acao": "modificado",
+      "bytes": 6735,
+      "sha256": "10542a63391dc1e89030f02224fbb5c0c3e508a1cba6f42d69db9aa143176d2d",
+      "blobGitNaBase": "b1a2a04ba19260cb2afba97abe39ef6adcf3d541"
+    },
+    {
+      "caminho": "services/spring-ai/Dockerfile",
+      "acao": "modificado",
+      "bytes": 1020,
+      "sha256": "d2e081a17cecbb9ec35276b0e76c5440cc3a3faf1efc2fa97777da8b0986a3d7",
+      "blobGitNaBase": "506da03c45f45874783e31613a98b6a7a1784fca"
+    },
+    {
+      "caminho": "services/spring-ai/Dockerfile.dockerignore",
+      "acao": "modificado",
+      "bytes": 359,
+      "sha256": "3246ff8c35411304359dd86903a5d54b6253703644002161d9a7d9a0d84d9c48",
+      "blobGitNaBase": "fb7a1d3a222b084b7fb6f94b6d5711902a4dfc64"
+    },
+    {
+      "caminho": "services/spring-ai/pom.xml",
+      "acao": "modificado",
+      "bytes": 3614,
+      "sha256": "615bfceebbcd93209035d524284f418a1ba69ddd58af7ebc909c6763a90a4b62",
+      "blobGitNaBase": "3db7e7a3c78007688b72796ef7acdfbd4c795087"
+    },
+    {
+      "caminho": "services/spring-ai/scripts/test_ui.cjs",
+      "acao": "modificado",
+      "bytes": 6033,
+      "sha256": "571526e8b415babcf7578b6453911ad937b4fd3895e63a75edc1e79e72366452",
+      "blobGitNaBase": "7b56601c1fca2be1a582a4cfdca126b112730ffd"
+    },
+    {
+      "caminho": "services/spring-ai/src/main/java/com/example/skillpath/ia/model/InstitutionalCorpus.java",
+      "acao": "modificado",
+      "bytes": 5481,
+      "sha256": "9f83e2dabf3bd2047341d8f1755398567d6acd722f8b228077b69115cbc1f2ad",
+      "blobGitNaBase": "5792d1e9504daab5d7685c63327b57c8df5302d0"
+    },
+    {
+      "caminho": "services/spring-ai/src/main/java/com/example/skillpath/ia/model/VectorConfig.java",
+      "acao": "modificado",
+      "bytes": 2008,
+      "sha256": "4f1474df205667b73813649684af8c9a1701102f0c4a9008e507200637aa3f56",
+      "blobGitNaBase": "24714ef2f1da3ab8c3d0022fb1e08d97a62fce91"
+    },
+    {
+      "caminho": "services/spring-ai/src/test/java/com/example/skillpath/ia/model/ModelServiceTest.java",
+      "acao": "modificado",
+      "bytes": 6399,
+      "sha256": "8251e2bfbb2c908e5103d3b6ed181581e21a25b5adcf004d4f8ca8d61ec3f5aa",
+      "blobGitNaBase": "1692afc1d7857b63c1371241a5892fe89f80efed"
+    },
+    {
+      "caminho": "src/main/java/com/example/devops/af/competencia/adapter/HttpMlClientAdapter.java",
+      "acao": "modificado",
+      "bytes": 4144,
+      "sha256": "c2069b26eb1ab9d4d2b494c7c4d1ce4e34e922050eebd095dc532bc724321980",
+      "blobGitNaBase": "1c489b41d8195aa7e4dd78e93dc0933230ab473a"
+    },
+    {
+      "caminho": "src/main/java/com/example/devops/af/competencia/application/ClassificarCompetenciasUseCase.java",
+      "acao": "modificado",
+      "bytes": 4156,
+      "sha256": "b8bdc708123e4937f3ede3631c5549fef165d57bdb87414fb7bec637adf84d95",
+      "blobGitNaBase": "d168354c6cb5e4524e8c1804952c07cb13c1e986"
+    },
+    {
+      "caminho": "src/main/java/com/example/devops/af/shared/AfLabSessionController.java",
+      "acao": "adicionado",
+      "bytes": 6421,
+      "sha256": "d05d8df419b116bd52593f96b56f93ef1aa6e7d72dee615e796d7ff43b7861f2"
+    },
+    {
+      "caminho": "src/main/resources/static/af/ia/index.html",
+      "acao": "modificado",
+      "bytes": 3868,
+      "sha256": "d78bad9fb25527a8d05e3df09b7360047e7cf084ddffb811086bbcc7bbc26eff",
+      "blobGitNaBase": "51fec8a6357d7a999290a1dae593157cf6f73e22"
+    },
+    {
+      "caminho": "src/main/resources/static/af/ia/orientacao.js",
+      "acao": "modificado",
+      "bytes": 14194,
+      "sha256": "244b2dea58f6f7e73e20db56bb18c7268ed3a2e352ec9970ef80e303e956151e",
+      "blobGitNaBase": "8c8e5909d3505ebf040072064efe600849f34eed"
+    },
+    {
+      "caminho": "src/main/resources/static/af/inicio.js",
+      "acao": "adicionado",
+      "bytes": 5517,
+      "sha256": "f5e43f4317e1c2ace8c2764fc9d63a4687d00afa56eccb395dbde40ef6badad6"
+    },
+    {
+      "caminho": "src/main/resources/static/af/ml.js",
+      "acao": "adicionado",
+      "bytes": 7846,
+      "sha256": "f68474101375985cd0c5a08bfa595e65038a3aef931c2980232ed8b11db55783"
+    },
+    {
+      "caminho": "src/main/resources/static/af/site.css",
+      "acao": "adicionado",
+      "bytes": 3175,
+      "sha256": "a130762b75f95278d7b3d5d46974fa5a968040c30745b231b5be04af44b0a2cf"
+    },
+    {
+      "caminho": "src/main/resources/static/af/site.js",
+      "acao": "adicionado",
+      "bytes": 3774,
+      "sha256": "5a858b7dfe2161480a9a698e669ff4094ce2b286797c2f1353224d1902f1161b"
+    },
+    {
+      "caminho": "src/main/resources/static/index.html",
+      "acao": "modificado",
+      "bytes": 3775,
+      "sha256": "a06d9f3956546f5bbae95a9462838cf15e5c94470df7a0b79256f8c55ac1ff93",
+      "blobGitNaBase": "3d6850e2f3969a377f6467af5760f80c1ab3ca38"
+    },
+    {
+      "caminho": "src/main/resources/static/ml.html",
+      "acao": "modificado",
+      "bytes": 3110,
+      "sha256": "c79f38cab09165ef841e03a22d4d1e833c7852cf175274546a2856756f8138b6",
+      "blobGitNaBase": "91cbfc683dd29177437983572bb7f1de7f7d4524"
+    },
+    {
+      "caminho": "src/test/java/com/example/devops/AfCompetenciaTest.java",
+      "acao": "modificado",
+      "bytes": 18868,
+      "sha256": "9107319b29fcfa0c500bcc8ce5ce3075796929547fd1d7acce8f4ee428ca294d",
+      "blobGitNaBase": "621b449879cacb1bc461ba17e1cc33dc7f3755c0"
+    },
+    {
+      "caminho": "src/test/java/com/example/devops/af/shared/AfLabSessionTest.java",
+      "acao": "adicionado",
+      "bytes": 5577,
+      "sha256": "20917935ce2a4cec48e7c86f717c45e09a36883b92f61529f7823441ad430625"
+    }
+  ],
+  "removidos": [],
+  "exclusoesLocaisDesconsideradas": [
+    {
+      "caminho": "docs/entrega/~$_Architecture_Lab_Final.docx",
+      "motivo": "Exclusão preexistente de arquivo temporário do Word, fora da integração."
+    }
+  ],
+  "arquivosEntrega": [
+    {
+      "caminho": "LEIA-ME-GABRIEL.md",
+      "sha256": "c9cdfd6451b07f49aa1f72de53e0c858d223c2a4e29515dc6f5573ae9a6421cb"
+    },
+    {
+      "caminho": "MANIFESTO-INTEGRACAO.json"
+    }
+  ],
+  "autoriaEEntrega": {
+    "rf02ERf05": "Gabriel Baldi",
+    "rf03ERf04": "Higor Aranda",
+    "preparacaoIntegracaoInicialPrompt05": "Higor Aranda",
+    "validacaoDockerCorrecoesPublicacao": "Gabriel Baldi"
+  }
+}
