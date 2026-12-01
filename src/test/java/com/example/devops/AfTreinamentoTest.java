@@ -385,6 +385,7 @@ class AfTreinamentoTest {
 
         // Construtor com URL válida e inválida
         assertNotNull(new RabbitMqTrainingAdapter("amqp://guest:guest@localhost:5672/"));
+        assertNotNull(new RabbitMqTrainingAdapter("amqp://guest:guest@localhost:5672/custom"));
         assertThrows(IllegalArgumentException.class, () -> new RabbitMqTrainingAdapter("url invalida ://"));
     }
 }

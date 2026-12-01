@@ -48,6 +48,9 @@ public class RabbitMqTrainingAdapter implements TrainingBrokerPort {
         try {
             ConnectionFactory factory = new ConnectionFactory();
             factory.setUri(amqpUrl);
+            if (factory.getVirtualHost().isEmpty()) {
+                factory.setVirtualHost("/");
+            }
             factory.setConnectionTimeout(2000);
             return factory;
         } catch (URISyntaxException | NoSuchAlgorithmException | KeyManagementException e) {

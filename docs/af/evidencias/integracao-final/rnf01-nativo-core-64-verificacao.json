@@ -1,0 +1,35 @@
+{
+  "executadoEm": "2026-11-30T23:36:25.526484+00:00",
+  "alvo": "http://127.0.0.1:49265/api/af/competencias/classificar",
+  "modo": "core",
+  "ambienteGerador": {
+    "sistema": "Windows-11-10.0.26100-SP0",
+    "python": "3.12.14",
+    "cpusLogicas": 12
+  },
+  "parametros": {
+    "usuariosSimultaneos": 300,
+    "requisicoesPorUsuario": 3,
+    "totalRequisicoes": 900,
+    "metodo": "barreira inicial, uma conexão HTTP por usuário"
+  },
+  "modelos": [
+    "competencias-v1"
+  ],
+  "resultados": {
+    "duracaoSegundos": 1.691,
+    "throughputReqPorSegundo": 532.28,
+    "latenciaMediaMs": 428.13,
+    "p50Ms": 417.58,
+    "p95Ms": 789.44,
+    "p99Ms": 1019.29,
+    "erros": 1,
+    "errosPorMotivo": {
+      "HTTP_504": 1
+    },
+    "taxaErrosPercent": 0.11,
+    "taxaSucessoPercent": 99.89,
+    "taxaSucessoEmAte2sPercent": 99.89,
+    "aprovacaoRNF01": false
+  }
+}

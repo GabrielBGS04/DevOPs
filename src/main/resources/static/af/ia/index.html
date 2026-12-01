@@ -5,19 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Orientação de estudos | SkillPath AI</title>
     <link rel="stylesheet" href="./orientacao.css">
+    <link rel="stylesheet" href="/af/site.css">
+    <script src="/af/site.js" defer></script>
     <script src="./orientacao.js" defer></script>
   </head>
   <body>
     <a class="atalho" href="#conteudo">Ir para o conteúdo</a>
-    <header class="cabecalho">
-      <div class="limite cabecalho-conteudo">
-        <span class="marca"><span class="simbolo" aria-hidden="true"></span>SkillPath AI</span>
-        <nav aria-label="Orientação de estudos">
-          <a href="#recomendacoes">Recomendações</a>
-          <a href="#plano">Plano de estudo</a>
-        </nav>
-      </div>
-    </header>
+    <header class="cabecalho" data-site-header></header>
 
     <main id="conteudo" class="limite">
       <header class="introducao">
@@ -30,7 +24,8 @@
       <div class="espaco-de-trabalho">
         <section class="painel painel-contexto" aria-labelledby="contexto-titulo">
           <h2 id="contexto-titulo">Objetivo de estudo</h2>
-          <form id="orientacao" novalidate>
+          <p class="mensagem" id="orientacao-sessao" role="status">Verificando sessão…</p>
+          <form id="orientacao" novalidate hidden>
             <div class="campo">
               <label for="objetivo">O que você quer aprender?</label>
               <textarea id="objetivo" rows="4" maxlength="1000" required
@@ -38,29 +33,11 @@
               <small id="objetivo-ajuda">Até 1.000 caracteres.</small>
               <small class="campo-erro" id="objetivo-erro" hidden></small>
             </div>
-            <div class="campos-lado-a-lado">
-              <div class="campo">
-                <label for="aluno">ID do aluno</label>
-                <input id="aluno" type="text" inputmode="numeric" required aria-describedby="aluno-erro">
-                <small class="campo-erro" id="aluno-erro" hidden></small>
-              </div>
-              <div class="campo">
-                <label for="limite-cursos">Limite de cursos</label>
-                <input id="limite-cursos" type="number" min="1" max="10" step="1" value="3"
-                  aria-describedby="limite-cursos-erro">
-                <small class="campo-erro" id="limite-cursos-erro" hidden></small>
-              </div>
-            </div>
-            <div class="campo credencial">
-              <label for="token">Token de acesso (JWT)</label>
-              <div class="token-controle">
-                <input id="token" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"
-                  required aria-describedby="token-ajuda token-erro">
-                <button id="ver-token" class="botao neutro" type="button" aria-controls="token" aria-pressed="false"
-                  aria-label="Mostrar token de acesso">Mostrar</button>
-              </div>
-              <small id="token-ajuda">Cole o token vinculado ao aluno. Ele fica apenas nesta página.</small>
-              <small class="campo-erro" id="token-erro" hidden></small>
+            <div class="campo">
+              <label for="limite-cursos">Limite de cursos</label>
+              <input id="limite-cursos" type="number" min="1" max="10" step="1" value="3"
+                aria-describedby="limite-cursos-erro">
+              <small class="campo-erro" id="limite-cursos-erro" hidden></small>
             </div>
             <div class="botoes-formulario">
               <button class="botao principal" id="recomendar" type="submit" value="recomendar">Buscar recomendações</button>

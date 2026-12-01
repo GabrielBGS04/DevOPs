@@ -1,0 +1,44 @@
+{
+  "java": [
+    {
+      "suite": "Core",
+      "comando": "Maven clean verify",
+      "tests": 104.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0
+    },
+    {
+      "suite": "Spring AI",
+      "comando": "Maven clean verify",
+      "tests": 14.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0
+    }
+  ],
+  "jacocoCore": [
+    {
+      "cobertos": 5058,
+      "descobertos": 0,
+      "tipo": "INSTRUCTION"
+    },
+    {
+      "cobertos": 374,
+      "descobertos": 0,
+      "tipo": "BRANCH"
+    },
+    {
+      "cobertos": 1034,
+      "descobertos": 0,
+      "tipo": "LINE"
+    }
+  ],
+  "pytestB1": {
+    "passed": 19
+  },
+  "pytestMl": {
+    "passed": 8,
+    "warnings": 7
+  }
+}

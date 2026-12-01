@@ -1,12 +1,14 @@
 # SkillPath AI — contratos propostos para integração
 
-Versão inicial `v1`. Na fundação, o gateway reserva `/api/af` e seus subcaminhos e responde `503` com o código `AF_EM_PREPARACAO`. Os contratos a seguir definem o comportamento a implementar nas fases individuais.
+Versão `v1`. O gateway encaminha os contratos implementados e mantém `503 AF_EM_PREPARACAO` para os demais caminhos da AF.
 
 ## Identidade, formato e erros
 
 - JSON UTF-8. Campos com nomes em português e `camelCase`. Datas em UTC no formato RFC 3339. IDs de job, evento, correlação, plano e ação são UUIDs.
 - `alunoId` e `cursoId` são inteiros positivos do Core, com valores representáveis com exatidão pelo cliente JavaScript. A AF resolve a identidade do colaborador pelo vínculo entre o `sub` autenticado e o aluno no Core. `alunoId` no payload identifica o recurso e deve passar pela verificação de titularidade.
-- Cada serviço público valida o token assinado apresentado em `Authorization: Bearer <token>`, incluindo emissor, audiência e expiração. RF02, RF03 e RF04 exigem usuário vinculado ao aluno. RF05 exige escopo de treinamento e as consultas retornam apenas jobs do solicitante. Uma identidade técnica com escopo dedicado e delegação verificável identifica chamadas internas. O gateway não aceita cabeçalhos de identidade vindos do navegador como prova de autorização.
+- Cada serviço valida JWT HS256 em `Authorization: Bearer <token>`, com emissor, audiência, assinatura e expiração. RF02 exige `ml:classify` e vínculo com o aluno. RF03 exige `recomendacoes:read`. RF04 exige `agente:plan` ou `agente:authorize` conforme a operação. RF05 exige `ml:train` e lista apenas jobs do solicitante.
+- O laboratório emite JWT no Core após autenticar `ana` ou `bia` com senha individual. `POST /api/af/sessao` aceita `{ usuario, senha }` e devolve `{ usuario, nome, alunoId, gestao }` com cookie `skillpath_af`, HttpOnly, SameSite Strict, caminho `/api` e validade de 1 hora. `GET /api/af/sessao` devolve a identidade da sessão. `POST /api/af/sessao/sair` com tipo JSON expira o cookie. A aplicação conserva o contrato Bearer para clientes de API.
+- O gateway converte o cookie em Bearer quando o cliente não enviou o cabeçalho explícito. As APIs legadas de gestão exigem `cadastros:manage`, disponível para `ana`. O gateway descarta os cabeçalhos técnicos enviados pelo navegador. O Core exige credencial técnica, delegação verificável e, para efeitos do agente, HMAC independente.
 - O gateway gera um `X-Request-Id` para cada requisição pública e repassa o valor aos serviços. O Core cria o `correlationId` do job e o mantém durante toda a execução. Logs usam esses identificadores e omitem tokens, conteúdo sensível e dados pessoais.
 - Os erros usam `application/problem+json`, com `status`, `code`, `title`, `requestId` e, quando aplicável, `violations` com objetos `{ "field": "...", "code": "..." }`. O cliente toma decisões pelo `code`.
 

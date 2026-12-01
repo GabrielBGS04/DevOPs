@@ -100,7 +100,7 @@ class AfCompetenciaTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("JSON_INVALIDO"));
 
-        String tokenOutro = authService.emitirToken("usr-2", 999L, List.of(), 300);
+        String tokenOutro = authService.emitirToken("usr-2", 999L, List.of("ml:classify"), 300);
         mockMvc.perform(post("/api/af/competencias/classificar")
                         .header("Authorization", "Bearer " + tokenOutro)
                         .contentType(MediaType.APPLICATION_JSON)
@@ -118,6 +118,14 @@ class AfCompetenciaTest {
                                 {"alunoId": %d, "competencias": [{"codigo": "JAVA", "pontuacao": 50}]}
                                 """.formatted(aluno.getId())))
                 .andExpect(status().isForbidden());
+
+        String tokenSemEscopo = authService.emitirToken("usr-1", aluno.getId(), List.of("ml:train"), 300);
+        mockMvc.perform(post("/api/af/competencias/classificar")
+                        .header("Authorization", "Bearer " + tokenSemEscopo)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"alunoId\":" + aluno.getId() + ",\"competencias\":[]}"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("ESCOPO_INSUFICIENTE"));
 
         mockMvc.perform(post("/api/af/competencias/classificar")
                         .header("Authorization", "Bearer " + tokenOutro)
@@ -193,7 +201,7 @@ class AfCompetenciaTest {
 
         var cmdNaN = new ClassificarCompetenciasUseCase.Comando(
                 aluno.getId(), List.of(new MlClientPort.CompetenciaEntrada("JAVA", Double.NaN)));
-        var pAluno = new AfAuthService.Principal("u1", aluno.getId(), List.of());
+        var pAluno = new AfAuthService.Principal("u1", aluno.getId(), List.of("ml:classify"));
         assertThrows(AfApiException.class, () -> useCase.executar(cmdNaN, pAluno, "req-nan"));
     }
 
@@ -266,7 +274,8 @@ class AfCompetenciaTest {
                 try { Thread.sleep(delayMs[0]); } catch (InterruptedException ignored) { }
             }
             byte[] bytes = bodyToReturn[0].getBytes(StandardCharsets.UTF_8);
-            exchange.sendResponseHeaders(statusToReturn[0], bytes.length);
+            int status = exchange.getRequestHeaders().containsKey("Upgrade") ? 400 : statusToReturn[0];
+            exchange.sendResponseHeaders(status, bytes.length);
             try (OutputStream os = exchange.getResponseBody()) {
                 os.write(bytes);
             }

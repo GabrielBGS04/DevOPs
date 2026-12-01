@@ -14,6 +14,7 @@ import java.util.regex.Pattern;
 
 @Service
 public class ClassificarCompetenciasUseCase {
+    public static final String SCOPE_CLASSIFY = "ml:classify";
 
     private static final Pattern CODIGO_PATTERN = Pattern.compile("^[A-Z0-9_]{1,64}$");
 
@@ -34,6 +35,9 @@ public class ClassificarCompetenciasUseCase {
         }
         if (principal.alunoId() == null || !principal.alunoId().equals(comando.alunoId())) {
             throw new AfApiException(403, "ACESSO_NEGADO", "Usuário não autorizado para este aluno");
+        }
+        if (!principal.hasScope(SCOPE_CLASSIFY)) {
+            throw new AfApiException(403, "ESCOPO_INSUFICIENTE", "A credencial não permite classificar competências");
         }
         validarCompetencias(comando.competencias());
 

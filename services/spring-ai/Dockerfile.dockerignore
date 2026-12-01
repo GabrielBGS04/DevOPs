@@ -11,3 +11,5 @@
 !src/main/resources/static/af/
 !src/main/resources/static/af/ia/
 !src/main/resources/static/af/ia/**
+!src/main/resources/static/af/site.css
+!src/main/resources/static/af/site.js

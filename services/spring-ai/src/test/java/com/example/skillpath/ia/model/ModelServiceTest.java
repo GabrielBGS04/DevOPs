@@ -41,7 +41,7 @@ class ModelServiceTest {
                 new float[]{0, 0, 1}, new float[]{0, 0, 1});
         when(embedding.embed(OBJECTIVE)).thenReturn(new float[]{1, 0, 0});
         var corpus = new InstitutionalCorpus(SimpleVectorStore.builder(embedding).build(), json,
-                8, 0.56, "fixture");
+                8, 0.56, "fixture", "public");
         model = new ModelService(chat, ToolCallingManager.builder().build(), corpus, json);
     }
 

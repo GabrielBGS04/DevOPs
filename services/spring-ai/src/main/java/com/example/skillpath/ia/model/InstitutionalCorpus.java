@@ -5,8 +5,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.ai.vectorstore.pgvector.PgVectorStore;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -29,15 +31,18 @@ final class InstitutionalCorpus {
     private final double threshold;
     private final String indexVersion;
     private final Map<String, Passage> passages;
+    private final String vectorSchema;
     private boolean indexed;
 
     InstitutionalCorpus(VectorStore vectors, ObjectMapper mapper,
             @Value("${af.rag.top-k:8}") int topK,
             @Value("${af.rag.similarity-threshold:0.56}") double threshold,
-            @Value("${spring.ai.ollama.embedding.options.model:bge-m3}") String embeddingModel) throws IOException {
+            @Value("${spring.ai.ollama.embedding.options.model:bge-m3}") String embeddingModel,
+            @Value("${af.rag.pgvector-schema:public}") String vectorSchema) throws IOException {
         this.vectors = vectors;
         this.topK = topK;
         this.threshold = threshold;
+        this.vectorSchema = vectorSchema;
         try (InputStream resource = new ClassPathResource(COURSE_RESOURCE).getInputStream()) {
             byte[] source = resource.readAllBytes();
             String versionMaterial = sha256(source) + ":" + embeddingModel + ":paragrafo-v1";
@@ -59,14 +64,26 @@ final class InstitutionalCorpus {
                 && passage.fonte().versao().equals(versao) && passage.fonte().trechoId().equals(trechoId)).findFirst();
     }
 
-    private synchronized void ensureIndexed() {
+    synchronized void ensureIndexed() {
         if (indexed) {
+            return;
+        }
+        if (vectors instanceof PgVectorStore postgres && persisted(postgres)) {
+            indexed = true;
             return;
         }
         List<Document> docs = passages.entrySet().stream().map(entry -> new Document(entry.getKey(),
                 entry.getValue().texto(), Map.of("corpus", indexVersion))).toList();
         vectors.add(docs);
         indexed = true;
+    }
+
+    private boolean persisted(PgVectorStore postgres) {
+        JdbcTemplate jdbc = postgres.<JdbcTemplate>getNativeClient().orElseThrow();
+        String schema = "\"" + vectorSchema.replace("\"", "\"\"") + "\"";
+        List<String> savedIds = jdbc.queryForList("select id::text from " + schema
+                + ".af_corpus_vectors where metadata->>'corpus' = ?", String.class, indexVersion);
+        return new HashSet<>(savedIds).containsAll(passages.keySet());
     }
 
     private Map<String, Passage> chunk(InstitutionalDocument[] documents) {
